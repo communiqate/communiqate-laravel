@@ -1,6 +1,6 @@
 # CommuniQate for Laravel
 
-Use CommuniQate as your application’s mail provider, send Laravel Notifications over email, WhatsApp, Instagram and Messenger, and handle verified webhooks as Laravel events. The package extends the framework-independent PHP SDK. Its facade exposes all 38 public workspace operations.
+Use CommuniQate as your application’s mail provider, send Laravel Notifications over email, WhatsApp, Instagram and Messenger, and handle verified webhooks as Laravel events. The package extends the framework-independent PHP SDK. Its facade exposes all 39 public workspace operations.
 
 ## Installation
 
