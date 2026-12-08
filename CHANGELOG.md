@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/communiqate/communiqate-laravel/compare/v0.1.1...v0.2.0) (2026-12-08)
+
+
+### Features
+
+* require PHP SDK 0.2 for conversion events ([#3](https://github.com/communiqate/communiqate-laravel/issues/3)) ([0ebe6d1](https://github.com/communiqate/communiqate-laravel/commit/0ebe6d18c810b095349b590254a15ec4fddb9d0d))
+
 ## [0.1.1](https://github.com/communiqate/communiqate-laravel/compare/v0.1.0...v0.1.1) (2026-11-24)
 
 
