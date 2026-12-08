@@ -1,6 +1,6 @@
 {
     "name": "communiqate/communiqate-laravel",
-    "description": "Laravel mail, notifications, facade and webhook integration for CommuniQate Workspaces.",
+    "description": "Laravel mail, notifications, facade and webhook integration for CommuniQate.",
     "type": "library",
     "license": "proprietary",
     "require": {
