@@ -23,6 +23,7 @@ abstract readonly class WebhookEvent
             EventType::TemplatesDeleted => new TemplateDeleted($delivery),
             EventType::FormSubmissionStarted => new FormSubmissionStarted($delivery),
             EventType::FormSubmissionCompleted => new FormSubmissionCompleted($delivery),
+            EventType::ContactsCreated => new ContactCreated($delivery),
         };
     }
 }
