@@ -283,6 +283,10 @@ For each verified delivery the controller dispatches the SDK's `WebhookDelivery`
 | `templates.status_changed` | `TemplateStatusChanged` |
 | `templates.category_changed` | `TemplateCategoryChanged` |
 | `templates.deleted` | `TemplateDeleted` |
+| `form.submission.started` | `FormSubmissionStarted` |
+| `form.submission.completed` | `FormSubmissionCompleted` |
+
+`FormSubmissionStarted` and `FormSubmissionCompleted` carry the form submission in `$event->delivery->data`, with each answer keyed by its question's `reference_id`. Both events of one submission share its `id`. To read forms and submissions or create a personal form link, call `CommuniQate::forms()`. The [PHP SDK](https://github.com/communiqate/communiqate-php#read-forms-and-their-submissions) describes its methods and the Forms module and scopes they need.
 
 For example, place this listener in `app/Listeners/UpdateDeliveryStatus.php`. Laravel's event discovery uses the `handle()` parameter type to subscribe it only to message status changes.
 
