@@ -111,6 +111,16 @@ final class LaravelTest extends TestCase
         self::assertSame('/workspaces/v1/'.self::WORKSPACE_ID.'/channels', $this->history[0]['request']->getUri()->getPath());
     }
 
+    public function testFacadeCreatesAFormLinkInTheConfiguredWorkspace(): void
+    {
+        CommuniQate::forms()->createLink('feedback-form', ['contact_id' => 'contact'], idempotencyKey: 'order-1042-feedback-link');
+        $request = $this->history[0]['request'];
+        self::assertSame(['POST', '/workspaces/v1/'.self::WORKSPACE_ID.'/forms/feedback-form/links', 'order-1042-feedback-link'], [
+            $request->getMethod(), $request->getUri()->getPath(), $request->getHeaderLine('Idempotency-Key'),
+        ]);
+        self::assertSame(['contact_id' => 'contact'], $this->body());
+    }
+
     public function testFacadeCanSendFromASelectedWorkspaceAndChannel(): void
     {
         $draft = CommuniQate::forWorkspace(self::OTHER_WORKSPACE_ID, apiKey: 'second-key')

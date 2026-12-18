@@ -21,6 +21,9 @@ abstract readonly class WebhookEvent
             EventType::TemplatesStatusChanged => new TemplateStatusChanged($delivery),
             EventType::TemplatesCategoryChanged => new TemplateCategoryChanged($delivery),
             EventType::TemplatesDeleted => new TemplateDeleted($delivery),
+            EventType::FormSubmissionStarted => new FormSubmissionStarted($delivery),
+            EventType::FormSubmissionCompleted => new FormSubmissionCompleted($delivery),
+            EventType::ContactsCreated => new ContactCreated($delivery),
         };
     }
 }
