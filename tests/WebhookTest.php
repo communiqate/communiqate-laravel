@@ -56,6 +56,7 @@ final class WebhookTest extends TestCase
             'deleted template' => [WebhookEvent::TemplatesDeleted, Events\TemplateDeleted::class],
             'started form submission' => [WebhookEvent::FormSubmissionStarted, Events\FormSubmissionStarted::class],
             'completed form submission' => [WebhookEvent::FormSubmissionCompleted, Events\FormSubmissionCompleted::class],
+            'new contact' => [WebhookEvent::ContactsCreated, Events\ContactCreated::class],
         ];
     }
 
