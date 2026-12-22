@@ -24,6 +24,10 @@ abstract readonly class WebhookEvent
             EventType::FormSubmissionStarted => new FormSubmissionStarted($delivery),
             EventType::FormSubmissionCompleted => new FormSubmissionCompleted($delivery),
             EventType::ContactsCreated => new ContactCreated($delivery),
+            EventType::ConversationsClosed => new ConversationClosed($delivery),
+            EventType::ConversationsReopened => new ConversationReopened($delivery),
+            EventType::ConversationsAssigned => new ConversationAssigned($delivery),
+            EventType::ConversationsLabelsChanged => new ConversationLabelsChanged($delivery),
         };
     }
 }

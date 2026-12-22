@@ -286,10 +286,16 @@ For each verified delivery the controller dispatches the SDK's `WebhookDelivery`
 | `form.submission.started` | `FormSubmissionStarted` |
 | `form.submission.completed` | `FormSubmissionCompleted` |
 | `contacts.created` | `ContactCreated` |
+| `conversations.closed` | `ConversationClosed` |
+| `conversations.reopened` | `ConversationReopened` |
+| `conversations.assigned` | `ConversationAssigned` |
+| `conversations.labels_changed` | `ConversationLabelsChanged` |
 
 `FormSubmissionStarted` and `FormSubmissionCompleted` carry the form submission in `$event->delivery->data`, with each answer keyed by its question's `reference_id`. Both events of one submission share its `id`. To read forms and submissions or create a personal form link, call `CommuniQate::forms()`. The [PHP SDK](https://github.com/communiqate/communiqate-php#read-forms-and-their-submissions) describes its methods and the Forms module and scopes they need.
 
 `ContactCreated` carries the new `contact`, its [`origin`](https://github.com/communiqate/communiqate-php#where-a-contact-came-from) or `null`, and `occurred_at` in `$event->delivery->data`. An import dispatches one event for each new contact, so queue the listener.
+
+The `Conversation…` events carry the `conversation` after the change and `occurred_at` in `$event->delivery->data`; `ConversationLabelsChanged` also carries the labels that were `added` and `removed`. To list or create labels, call `CommuniQate::conversationLabels()`, as the [PHP SDK](https://github.com/communiqate/communiqate-php#label-a-conversation) describes.
 
 For example, place this listener in `app/Listeners/UpdateDeliveryStatus.php`. Laravel's event discovery uses the `handle()` parameter type to subscribe it only to message status changes.
 
