@@ -311,6 +311,7 @@ For each verified delivery the controller dispatches the SDK's `WebhookDelivery`
 | `form.submission.completed` | `FormSubmissionCompleted` |
 | `contacts.created` | `ContactCreated` |
 | `contacts.deleted` | `ContactDeleted` |
+| `contacts.merged` | `ContactsMerged` |
 | `conversations.closed` | `ConversationClosed` |
 | `conversations.reopened` | `ConversationReopened` |
 | `conversations.assigned` | `ConversationAssigned` |
@@ -322,7 +323,9 @@ An event that is newer than your version of the package has no class of its own 
 
 `ContactCreated` carries the new `contact`, its [`origin`](https://github.com/communiqate/communiqate-php#where-a-contact-came-from) or `null`, and `occurred_at` in `$event->delivery->data`. An import dispatches one event for each new contact, so queue the listener.
 
-`ContactDeleted` carries only the `contact_id` and `occurred_at` in `$event->delivery->data`, so you can delete what you keep of this person too. A bulk delete dispatches one event for each contact; merging contacts dispatches none.
+`ContactDeleted` carries only the `contact_id` and `occurred_at` in `$event->delivery->data`, so you can delete what you keep of this person too. A bulk delete dispatches one event for each contact; merging contacts dispatches `ContactsMerged` instead.
+
+`ContactsMerged` carries `contact_id`, the contact that was kept, and `merged_contact_ids`, the ids that no longer exist, with `conversation_id` and `merged_conversation_ids` for their conversations and `occurred_at`. Replace the merged ids you store.
 
 The `Conversation…` events carry the `conversation` after the change and `occurred_at` in `$event->delivery->data`; `ConversationLabelsChanged` also carries the labels that were `added` and `removed`. To list or create labels, call `CommuniQate::conversationLabels()`, as the [PHP SDK](https://github.com/communiqate/communiqate-php#label-a-conversation) describes.
 
