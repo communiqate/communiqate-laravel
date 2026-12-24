@@ -109,6 +109,30 @@ final class WebhookTest extends TestCase
         self::assertSame(['field' => 'value'], $specific[0]->delivery->data);
     }
 
+    public function testAnEventThisVersionDoesNotKnowReachesTheCatchAllListener(): void
+    {
+        $this->boot();
+        $deliveries = [];
+        $specific = [];
+        $this->app['events']->listen(WebhookDelivery::class, function (WebhookDelivery $delivery) use (&$deliveries): void {
+            $deliveries[] = $delivery;
+        });
+        $this->app['events']->listen('CommuniQate\\Laravel\\Events\\*', function (string $name) use (&$specific): void {
+            $specific[] = $name;
+        });
+
+        $body = json_encode([
+            'id' => 'delivery', 'event' => 'contacts.something_new', 'version' => 'v1', 'data' => ['field' => 'value'],
+            'metadata' => ['workspace_id' => 'workspace', 'subscription_id' => 'subscription'],
+        ], JSON_THROW_ON_ERROR);
+        self::assertSame(204, $this->post($body, hash_hmac('sha256', $body, 'subscription-secret')));
+        self::assertCount(1, $deliveries);
+        self::assertNull($deliveries[0]->event);
+        self::assertSame('contacts.something_new', $deliveries[0]->eventName);
+        self::assertSame(['field' => 'value'], $deliveries[0]->data);
+        self::assertSame([], $specific);
+    }
+
     public function testRejectedRequestsDispatchNoWebhookEvents(): void
     {
         $this->boot();

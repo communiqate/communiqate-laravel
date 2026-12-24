@@ -291,6 +291,8 @@ For each verified delivery the controller dispatches the SDK's `WebhookDelivery`
 | `conversations.assigned` | `ConversationAssigned` |
 | `conversations.labels_changed` | `ConversationLabelsChanged` |
 
+An event that is newer than your version of the package has no class of its own yet. It is accepted and dispatched as the SDK's `WebhookDelivery` only, with its name in `$delivery->eventName`.
+
 `FormSubmissionStarted` and `FormSubmissionCompleted` carry the form submission in `$event->delivery->data`, with each answer keyed by its question's `reference_id`. Both events of one submission share its `id`. To read forms and submissions or create a personal form link, call `CommuniQate::forms()`. The [PHP SDK](https://github.com/communiqate/communiqate-php#read-forms-and-their-submissions) describes its methods and the Forms module and scopes they need.
 
 `ContactCreated` carries the new `contact`, its [`origin`](https://github.com/communiqate/communiqate-php#where-a-contact-came-from) or `null`, and `occurred_at` in `$event->delivery->data`. An import dispatches one event for each new contact, so queue the listener.
