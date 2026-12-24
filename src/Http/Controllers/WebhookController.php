@@ -26,7 +26,11 @@ final class WebhookController
         }
 
         $events->dispatch($delivery);
-        $events->dispatch(WebhookEvent::fromDelivery($delivery));
+
+        $event = WebhookEvent::fromDelivery($delivery);
+        if ($event !== null) {
+            $events->dispatch($event);
+        }
 
         return new Response('', 204);
     }

@@ -11,7 +11,8 @@ abstract readonly class WebhookEvent
 {
     public function __construct(public WebhookDelivery $delivery) {}
 
-    public static function fromDelivery(WebhookDelivery $delivery): self
+    /** Null for an event this package has no class for; listen to the SDK's WebhookDelivery for those. */
+    public static function fromDelivery(WebhookDelivery $delivery): ?self
     {
         return match ($delivery->event) {
             EventType::MessagesInbound => new MessageInbound($delivery),
@@ -28,6 +29,7 @@ abstract readonly class WebhookEvent
             EventType::ConversationsReopened => new ConversationReopened($delivery),
             EventType::ConversationsAssigned => new ConversationAssigned($delivery),
             EventType::ConversationsLabelsChanged => new ConversationLabelsChanged($delivery),
+            default => null,
         };
     }
 }
