@@ -58,6 +58,7 @@ final class WebhookTest extends TestCase
             'completed form submission' => [WebhookEvent::FormSubmissionCompleted, Events\FormSubmissionCompleted::class],
             'new contact' => [WebhookEvent::ContactsCreated, Events\ContactCreated::class],
             'deleted contact' => [WebhookEvent::ContactsDeleted, Events\ContactDeleted::class],
+            'merged contacts' => [WebhookEvent::ContactsMerged, Events\ContactsMerged::class],
             'closed conversation' => [WebhookEvent::ConversationsClosed, Events\ConversationClosed::class],
             'reopened conversation' => [WebhookEvent::ConversationsReopened, Events\ConversationReopened::class],
             'assigned conversation' => [WebhookEvent::ConversationsAssigned, Events\ConversationAssigned::class],
