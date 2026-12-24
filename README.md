@@ -25,6 +25,30 @@ foreach (CommuniQate::contacts()->iterate(['per_page' => 100]) as $contact) {
 
 Inject `CommuniQate\Workspaces\Client` for resource access or `CommuniQate\Workspaces\Contracts\MessageSender` for sending alone. The service provider binds both to the configured SDK client. Resource methods, scope requirements and idempotency behavior are documented in the [PHP SDK](https://github.com/communiqate/communiqate-php).
 
+### Read the response headers
+
+Methods return the response body. To read the headers of every response as well, extend the client in the `register()` method of your `AppServiceProvider`. The facade, the mail driver and the notification channels all use this client.
+
+```php
+use CommuniQate\Workspaces\Client;
+use CommuniQate\Workspaces\Http\Response;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+
+public function register(): void
+{
+    $this->app->extend(Client::class, fn (Client $client): Client => $client->onResponse(function (Response $response): void {
+        $endsAt = $response->header('X-Access-Ends-At');
+
+        if ($endsAt !== null && Cache::add("communiqate-access-ends:$endsAt", true, now()->addDay())) {
+            Log::warning("CommuniQate API access ends at $endsAt.");
+        }
+    }));
+}
+```
+
+`X-Access-Ends-At` announces that API access is about to end, for example because of an unpaid invoice. This example logs it once a day. The [PHP SDK](https://github.com/communiqate/communiqate-php#read-the-response-headers) describes when the function is called.
+
 ## Build and send a message with the facade
 
 ```php
